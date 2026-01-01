@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizar Benoun - Full-Stack Developer CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @media print {
+            body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+        
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .title {
+            font-size: 20px;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+        
+        .content {
+            padding: 50px 60px;
+        }
+        
+        .section {
+            margin-bottom: 45px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+            letter-spacing: -0.3px;
+        }
+        
+        .summary {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #2d3748;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .achievement-item {
+            display: flex;
+            gap: 12px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .achievement-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        
+        .achievement-bullet {
+            color: #667eea;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .achievement-text {
+            color: #2d3748;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .experience-item {
+            margin-bottom: 35px;
+            padding-left: 25px;
+            border-left: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px white, 0 0 0 6px #667eea;
+        }
+        
+        .experience-header {
+            margin-bottom: 12px;
+        }
+        
+        .job-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .company-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .company-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .date-range {
+            font-size: 14px;
+            color: #718096;
+            font-style: italic;
+        }
+        
+        .experience-description {
+            margin-bottom: 12px;
+        }
+        
+        .experience-description li {
+            margin-left: 20px;
+            margin-bottom: 10px;
+            color: #2d3748;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .project-highlight {
+            background: #fafafa;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #764ba2;
+        }
+        
+        .project-name {
+            font-weight: 700;
+            color: #764ba2;
+            margin-bottom: 6px;
+        }
+        
+        .tech-stack {
+            font-size: 13px;
+            color: #718096;
+            font-style: italic;
+        }
+        
+        .education-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .degree {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .institution {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .education-date {
+            font-size: 13px;
+            color: #718096;
+        }
+        
+        .skills-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .skill-category {
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+        }
+        
+        .skill-category-title {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            background: white;
+            color: #2d3748;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        
+        .skill-tag:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 20px 10px; }
+            .header { padding: 35px 30px 25px; }
+            .content { padding: 35px 30px; }
+            h1 { font-size: 32px; }
+            .title { font-size: 18px; }
+            .contact-info { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <div class="header-content">
+                <h1>NIZAR BENOUN</h1>
+                <div class="title">Senior Full-Stack Developer | FinTech Specialist | AI/ML Engineer</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>La Marsa, Tunis, Tunisia</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:benounnizar0@gmail.com">benounnizar0@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+216 23 495 221</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💼</span>
+                        <a href="https://tn.linkedin.com/in/nizar-ben-oun-27b327260" target="_blank">LinkedIn Profile</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>💻</span>
+                        <a href="https://github.com/nbo001" target="_blank">github.com/nbo001</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Professional Summary</h2>
+                <p class="summary">
+                    Senior Full-Stack Developer with 3+ years of expertise in building enterprise-grade applications across web, mobile, and financial technology sectors. Proven track record in developing decision engine systems, collaborating with cross-functional teams (risk management, compliance, collections, recovery), and delivering scalable solutions for international companies. Specialized in FinTech platforms, multi-vendor e-commerce systems, and AI-powered applications with real-time capabilities. Passionate about clean architecture, performance optimization, and driving innovation through cutting-edge technology.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Key Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">🏦</span>
+                        <span class="achievement-text">Led development of enterprise decision engine systems for financial services, collaborating with risk management, policy administration, collections, and recovery teams at international holding company</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">🚀</span>
+                        <span class="achievement-text">Architected and deployed multi-vendor e-commerce platforms achieving 100,000+ downloads with secure payment integrations and real-time order management</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">⚡</span>
+                        <span class="achievement-text">Optimized database queries and API performance, reducing response times by 30% and significantly improving system efficiency across production applications</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">🤖</span>
+                        <span class="achievement-text">Integrated AI/ML solutions using TensorFlow and OpenAI APIs for intelligent chatbots, recommendation systems, and automated decision-making processes</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">🔄</span>
+                        <span class="achievement-text">Implemented robust CI/CD pipelines with automated testing and deployment, reducing post-deployment bugs and ensuring high development standards</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">🏆</span>
+                        <span class="achievement-text">4th Place Winner - American Hackathon Promise by US Embassy in Tunis for AI-powered recruitment platform using deep learning models</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Professional Experience</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="job-title">Senior Full-Stack Developer</div>
+                        <div class="company-info">
+                            <span class="company-name">Maseera Holding Ltd (Abu Dhabi) - Remote</span>
+                            <span class="date-range">February 2025 – Present</span>
+                        </div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Developing and maintaining enterprise-grade <strong>decision engine systems</strong> for financial services operations, supporting credit assessment, risk evaluation, and automated policy enforcement</li>
+                        <li>Collaborating closely with <strong>risk management, compliance, policy administration, collections, and recovery teams</strong> to translate complex business requirements into scalable technical solutions</li>
+                        <li>Building high-performance backend services using <strong>Node.js, Express, TypeScript</strong>, and enterprise databases to support critical financial workflows and business logic</li>
+                        <li>Designing and developing <strong>RESTful APIs and microservices</strong> for seamless integration with internal systems including collections management, recovery platforms, and policy administration tools</li>
+                        <li>Implementing <strong>rule-based decision engines</strong> with complex business logic for automated credit scoring, risk evaluation, and compliance enforcement</li>
+                        <li>Contributing to digital transformation initiatives within international holding company backed by <strong>$1 billion investment</strong>, focusing on AI-powered financial services</li>
+                        <li>Ensuring data security, PCI compliance, and financial regulations adherence across all developed systems</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="job-title">Mobile Developer</div>
+                        <div class="company-info">
+                            <span class="company-name">G-Ratiotech - La Marsa, Tunisia</span>
+                            <span class="date-range">June 2024 – February 2025</span>
+                        </div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Developed and deployed <strong>cross-platform mobile applications</strong> using Flutter and React Native, maintaining consistent performance across iOS and Android</li>
+                        <li>Led development of <strong>RESTful API integrations</strong>, enabling smooth communication between mobile applications and backend services</li>
+                        <li>Conducted extensive <strong>unit and integration testing</strong> using Jest, Mocha, and Flutter Test, significantly improving reliability and reducing crash rates</li>
+                    </ul>
+                    
+                    <div class="project-highlight">
+                        <div class="project-name">Giftit - Multi-Vendor E-Commerce Platform</div>
+                        <div class="tech-stack">Flutter • Firebase • MongoDB • React.js</div>
+                        <ul class="experience-description">
+                            <li>Built comprehensive multi-vendor platform with dual mobile apps (user + vendor) and dual web panels (admin + vendor)</li>
+                            <li>Implemented scalable architecture supporting multiple vendors, secure payment gateways, and real-time order management</li>
+                            <li>Developed complex inventory synchronization system handling concurrent vendor updates</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-highlight">
+                        <div class="project-name">AI-Chatbot Application</div>
+                        <div class="tech-stack">Flutter • OpenAI API • Firebase • Django • TensorFlow</div>
+                        <ul class="experience-description">
+                            <li>Created intelligent chatbot leveraging <strong>OpenAI GPT APIs</strong> for automated responses and personalized recommendations</li>
+                            <li>Optimized AI-driven conversation flows ensuring low-latency responses and seamless multilingual interactions</li>
+                            <li>Integrated machine learning models for context-aware responses and user behavior prediction</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="job-title">Full-Stack Developer</div>
+                        <div class="company-info">
+                            <span class="company-name">Web2Code - La Marsa, Tunisia</span>
+                            <span class="date-range">June 2023 – June 2024</span>
+                        </div>
+                    </div>
+                    <ul class="experience-description">
+                        <li>Designed and developed end-to-end software applications using <strong>React.js, React Native, Node.js, Express, Firebase, MongoDB</strong></li>
+                        <li>Optimized <strong>API performance and database queries</strong>, reducing response times by 30% and improving overall system efficiency</li>
+                        <li>Integrated <strong>CI/CD pipelines</strong> with GitHub and GitLab for automated testing, deployment, and code reviews</li>
+                        <li>Implemented multiple <strong>payment gateways</strong> including Stripe, PayPal, PayLink, and local providers for secure transactions</li>
+                    </ul>
+
+                    <div class="project-highlight">
+                        <div class="project-name">SocialPin - Social Networking Platform</div>
+                        <div class="tech-stack">React Native • Firebase • React.js • Node.js • MongoDB</div>
+                        <ul class="experience-description">
+                            <li>Built comprehensive social platform with follow system, real-time notifications, instant messaging, and rich media sharing</li>
+                            <li>Implemented <strong>WebSocket connections</strong> for real-time interactions and managed large-scale user data with optimized queries</li>
+                            <li>Developed content sharing features supporting stories, images, videos, and multiple link types</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-highlight">
+                        <div class="project-name">MyMG.tn - Brand Loyalty Application</div>
+                        <div class="tech-stack">React Native • Firebase • Node.js • MongoDB</div>
+                        <ul class="experience-description">
+                            <li>Developed mobile loyalty program app offering promotions, digital cards, and interactive gamification features</li>
+                            <li>Implemented <strong>robust authentication and role-based access control</strong> ensuring data security and system integrity</li>
+                            <li>Achieved <strong>100,000+ downloads</strong> with seamless user experience and high user engagement rates</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-highlight">
+                        <div class="project-name">Supermart.ae - Multi-Vendor E-Commerce</div>
+                        <div class="tech-stack">React Native • Firebase • React.js • Node.js • MongoDB</div>
+                        <ul class="experience-description">
+                            <li>Created high-performance marketplace supporting multiple vendors with real-time inventory synchronization</li>
+                            <li>Integrated secure payment processing and real-time order tracking system</li>
+                            <li>Deployed to <strong>Play Store and App Store</strong> with ongoing maintenance and feature updates</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-highlight">
+                        <div class="project-name">Carrefour.tn - WhatsApp Chatbot</div>
+                        <div class="tech-stack">Node.js • WhatsApp Business API • MongoDB</div>
+                        <ul class="experience-description">
+                            <li>Developed automated chatbot integrated with <strong>WhatsApp Business API</strong> for promotional catalogues distribution</li>
+                            <li>Managed webhook integration and ensured compliance with WhatsApp messaging policies</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="job-title">Software Developer Intern</div>
+                        <div class="company-info">
+                            <span class="company-name">G-Ratiotech / Web2Code - La Marsa, Tunisia</span>
+                            <span class="date-range">June 2022 – January 2023</span>
+                        </div>
+                    </div>
+
+                    <div class="project-highlight">
+                        <div class="project-name">Thniyti Transport App</div>
+                        <div class="tech-stack">Flutter • React.js • Django • MongoDB • Firebase • Google Maps API</div>
+                        <ul class="experience-description">
+                            <li>Developed public transport management system for Tunisian citizens in collaboration with <strong>Sotregames (Société Régionale de Transport)</strong></li>
+                            <li>Implemented <strong>real-time GPS bus tracking</strong> using Google Maps API with dynamic route calculations</li>
+                            <li>Integrated payment processing via SMS and built citizen engagement platform for feedback and announcements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Notable Freelance Projects</h2>
+
+                <div class="experience-item">
+                    <div class="project-highlight">
+                        <div class="project-name">Hire AI - AI-Powered Recruitment Platform (4th Place Winner 🏆)</div>
+                        <div class="tech-stack">SaaS • TensorFlow • CNN Models • OpenAI API • Django</div>
+                        <div class="education-date" style="margin-top: 5px;">Promise by United States Embassy in Tunis - American Hackathon</div>
+                        <ul class="experience-description">
+                            <li>Built AI-driven recruitment platform automating candidate selection using <strong>deep learning models</strong></li>
+                            <li>Trained AI models using <strong>TensorFlow and CNN</strong> for resume analysis and candidate matching</li>
+                            <li>Implemented real-time video call processing and ensured secure, scalable cloud deployment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="project-highlight">
+                        <div class="project-name">Enjoy Djerba - Tourism & E-Commerce Platform</div>
+                        <div class="tech-stack">WordPress • WooCommerce • Payment Gateway Integration</div>
+                        <ul class="experience-description">
+                            <li>Developed comprehensive e-commerce and tourism platform for Djerba's local businesses</li>
+                            <li>Implemented online booking system and integrated multiple payment gateways</li>
+                            <li>Website: <a href="https://enjoydjerba.fr" target="_blank" style="color: #667eea;">enjoydjerba.fr</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="project-highlight">
+                        <div class="project-name">Aswan App - Multi-Vendor E-Commerce</div>
+                        <div class="tech-stack">Flutter • Firebase • Firebase Cloud Messaging</div>
+                        <div class="education-date" style="margin-top: 5px;">Phylia Technology</div>
+                        <ul class="experience-description">
+                            <li>Developed multi-vendor e-commerce application managing high concurrent user traffic</li>
+                            <li>Optimized real-time order updates and push notifications for enhanced user engagement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Education</h2>
+                
+                <div class="education-item">
+                    <div class="degree">Bachelor's Degree in Computer Science</div>
+                    <div class="institution">University of Gabes, Tunisia</div>
+                    <div class="education-date">September 2021 – May 2024</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="degree">Full-Stack JavaScript Development Program</div>
+                    <div class="institution">GoMyCode, Tunisia</div>
+                    <div class="education-date">2019 (6-month intensive bootcamp)</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="degree">Baccalaureate in Computer Science</div>
+                    <div class="institution">High School Midoun, Djerba, Tunisia</div>
+                    <div class="education-date">September 2020 – June 2021</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <div class="skill-category-title">Programming Languages</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">JavaScript (ES6+)</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">Dart</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">PHP</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Frontend & Mobile</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">React Native</span>
+                            <span class="skill-tag">Flutter</span>
+                            <span class="skill-tag">Redux</span>
+                            <span class="skill-tag">Riverpod</span>
+                            <span class="skill-tag">HTML5/CSS3</span>
+                            <span class="skill-tag">Responsive Design</span>
+                            <span class="skill-tag">Material-UI</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Backend & APIs</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">Laravel</span>
+                            <span class="skill-tag">RESTful APIs</span>
+                            <span class="skill-tag">GraphQL</span>
+                            <span class="skill-tag">WebSockets</span>
+                            <span class="skill-tag">Microservices</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Databases</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">Firebase Firestore</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Microsoft SQL Server</span>
+                            <span class="skill-tag">Redis</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">AI & Machine Learning</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">OpenAI API</span>
+                            <span class="skill-tag">CNN Models</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Scikit-learn</span>
+                            <span class="skill-tag">Matplotlib</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Cloud & DevOps</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Google Cloud Platform</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Firebase</span>
+                            <span class="skill-tag">CI/CD Pipelines</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Git/GitHub/GitLab</span>
+                            <span class="skill-tag">Linux Administration</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Payment & Integration</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Stripe</span>
+                            <span class="skill-tag">PayPal</span>
+                            <span class="skill-tag">PayLink</span>
+                            <span class="skill-tag">WhatsApp Business API</span>
+                            <span class="skill-tag">Google Maps API</span>
+                            <span class="skill-tag">Firebase Messaging</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Testing & Quality Assurance</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Jest</span>
+                            <span class="skill-tag">Mocha</span>
+                            <span class="skill-tag">Flutter Test</span>
+                            <span class="skill-tag">Unit Testing</span>
+                            <span class="skill-tag">Integration Testing</span>
+                            <span class="skill-tag">End-to-End Testing</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Development Tools</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Android Studio</span>
+                            <span class="skill-tag">Xcode</span>
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">PyCharm</span>
+                            <span class="skill-tag">IntelliJ IDEA</span>
+                            <span class="skill-tag">Figma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Certifications & Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">🏆</span>
+                        <span class="achievement-text">4th Place Winner - American Hackathon Promise by United States Embassy in Tunis (AI-Powered Recruitment Platform)</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">📱</span>
+                        <span class="achievement-text">Successfully launched 5+ production applications on Play Store and App Store with 100K+ combined downloads</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-bullet">💼</span>
+                        <span class="achievement-text">Collaborated with international companies including Maseera Holding (Abu Dhabi), Carrefour Tunisia, and regional enterprises</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="download-btn no-print" onclick="window.print()">📄 Download PDF</button>
+
+    <script>
+        // Smooth scroll and interactive enhancements
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+                        
